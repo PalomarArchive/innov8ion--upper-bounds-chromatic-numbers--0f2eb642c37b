@@ -31,9 +31,13 @@ periodic Voronoi-cell lattice colorings $(\Lambda, \Gamma)$:
    $1 \le \ell < \sqrt{63/61}$ (via $E_8 \oplus \mathbb{Z}$).
 4. **Shell-exclusion index floors and optimality on $E_8$ (Section 5):** An inradius upper bound
    $D(v) \le \|v\| - \lambda_1(\Lambda)$, a Hermite-constant shell floor for $[\Lambda : \Gamma]$,
-   a radial Voronoi witness lemma, and the optimality theorem $[\,E_8 : \Gamma\,] \ge 2401$ for every
-   proper lattice coloring sublattice $\Gamma \le E_8$ (attained by $(3+\omega)E_8$), conditional on
-   Blichfeldt's Hermite-constant bound $\gamma_8 \le 2$.
+   a radial Voronoi witness lemma, and Theorem 5.4: if $\Gamma \subset E_8$ defines a proper coloring,
+   then $[\,E_8 : \Gamma\,] \ge 2401$, with equality for $(3+\omega)E_8$. The paper's proof cites
+   Blichfeldt's value $\gamma_8 = 2$ of the Hermite constant and uses properness only through
+   $D(\Gamma) \ge \operatorname{diam} V_0$, that is, width at least $1$. The Lean statement
+   `thm_e8_floor` takes $\gamma_8 \le 2$ as an explicit hypothesis and proves the floor for every
+   full-rank sublattice $\Gamma \le E_8$ of width $d(E_8, \Gamma) \ge 1$; it does not derive that
+   width condition from a separate definition of a proper coloring.
 
 ## Formalized Statements
 
@@ -57,11 +61,15 @@ in [`comparator.json`](comparator.json)), built over the shared definitions in
 | Lemma 5.1 | `lem_inradius` | Proved |
 | Proposition 5.2 | `prop_shell_floor` | Conditional (explicit `hHermite`) |
 | Lemma 5.3 | `lem_radial_witness` | Proved |
-| Theorem 5.4 ($E_8$ floor $\ge 2401$) | `thm_e8_floor` | Conditional (explicit Blichfeldt `hBlichfeldt`: $\gamma_8 \le 2$) |
+| Theorem 5.4 ($E_8$ floor $\ge 2401$) | `thm_e8_floor` | Conditional (explicit Blichfeldt `hBlichfeldt`: $\gamma_8 \le 2$); floor stated for width $\ge 1$ |
 
-Non-vacuity of the hypotheses of the conditional and parameterized theorems is proved in
+A non-vacuity check is proved in
 [`UpperBoundsChromaticNumbers/Basic.lean`](UpperBoundsChromaticNumbers/Basic.lean)
-(`main_result_hypotheses_satisfiable`).
+(`main_result_hypotheses_satisfiable`): the hypotheses of the parameterized theorems and of the
+conditional `prop_shell_floor` (at $\gamma = 2$, $s^* = 14$) hold together on $E_8$ and
+$(3+\omega)E_8$. For `thm_e8_floor` it checks the Blichfeldt inequality at these two lattices only.
+The universal hypothesis `hBlichfeldt` (the inequality for every full-rank lattice in
+$\mathbb{R}^8$) is Blichfeldt's theorem; it is not proved here and remains an explicit hypothesis.
 
 ## Proof Architecture
 

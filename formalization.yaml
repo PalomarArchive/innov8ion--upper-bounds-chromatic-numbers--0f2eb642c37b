@@ -18,8 +18,9 @@ project:
     1 ≤ ℓ < √(217/214) (`thm_dim10_45619`, reported by the paper as the first bound in ℝ¹⁰ below
     3¹⁰) and χ(ℝ⁹, [1, ℓ]) ≤ 9604 for 1 ≤ ℓ < √(63/61) (`cor_dim9_9604`); and the inradius bound
     (`lem_inradius`), shell floor (`prop_shell_floor`, parameterized by a Hermite bound), radial
-    witness (`lem_radial_witness`), and optimality of index 2401 on E₈ (`thm_e8_floor`),
-    conditional on Blichfeldt's theorem γ₈ ≤ 2 as an explicit hypothesis. Omitted from this
+    witness (`lem_radial_witness`), and the index floor [E₈ : Γ] ≥ 2401 for every full-rank
+    sublattice Γ ≤ E₈ of width at least 1, attained at index 2401 (`thm_e8_floor`), conditional on
+    Blichfeldt's theorem γ₈ ≤ 2 as an explicit hypothesis. Omitted from this
     formalization are the 7- and 9-dimensional lamination certificates (χ(ℝ⁷) ≤ 1029 and
     χ(ℝ⁹) ≤ 7203, left out for size: their Voronoi cells have 30,368 and 1,654,230 vertices) and
     the Leech lattice Λ₂₄ and Coxeter–Todd lattice K₁₂ instantiations.
@@ -46,8 +47,8 @@ sources:
       Primary source formalized. Proves the general width framework (Section 2), the explicit
       rational-certificate bounds in ℝ⁴ and ℝ⁵ (Theorems 3.1 and 3.2), the Eisenstein identity,
       product rule, exact widths on D₄, E₆*, and E₈, and analytic bounds in ℝ¹⁰ and ℝ⁹ (Section 4),
-      and the shell floor and E₈ index floor (Section 5, with Theorem 5.4 conditional on
-      Blichfeldt's theorem γ₈ ≤ 2). Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates) and
+      and the shell floor and E₈ index floor (Section 5; the paper's proof of Theorem 5.4 cites
+      Blichfeldt's theorem γ₈ = 2, which the Lean statement takes as a hypothesis). Theorems 3.3 and 3.4 (ℝ⁷ and ℝ⁹ lamination certificates) and
       the Λ₂₄ and K₁₂ instantiations are not formalized.
     license: "unknown"
     author_endorsement: "not-contacted"
@@ -71,7 +72,7 @@ sources:
     type: "article"
     location: "Mathematische Zeitschrift 39 (1935), 1–15"
     relationship: "background"
-    note: "Source of the Hermite constant value γ₈ = 2, stated as an explicit hypothesis of the conditional theorem thm_e8_floor."
+    note: "Source of the Hermite constant value γ₈ = 2; its upper-bound half γ₈ ≤ 2 is the explicit hypothesis hBlichfeldt of the conditional theorem thm_e8_floor."
     license: "unknown"
     author_endorsement: "n/a"
 
@@ -93,7 +94,8 @@ status:
     1 ≤ ℓ < √(63/61)), Lemma 5.1 (lem_inradius), Proposition 5.2 (prop_shell_floor, conditional on
     an explicit Hermite inequality hypothesis hHermite for Γ rather than defining γₙ and proving
     Hermite's theorem), Lemma 5.3 (lem_radial_witness), and Theorem 5.4 (thm_e8_floor:
-    [E₈ : Γ] ≥ 2401 with an existential index-2401 witness of strict width > 1, realized
+    [E₈ : Γ] ≥ 2401 for every full-rank sublattice Γ ≤ E₈ of width d(E₈, Γ) ≥ 1, with an
+    existential index-2401 witness of strict width > 1, realized
     explicitly by (3+ω)E₈ in cor_exact_widths_D4_E6Dual_E8, conditional on Blichfeldt's theorem
     γ₈ ≤ 2 given as an explicit hypothesis). Not formalized: Proposition 2.3 as a meta-protocol
     statement (Theorems 3.1 and 3.2 instead use a self-contained 1-skeleton normal-cone closure
@@ -167,7 +169,9 @@ fidelity:
     (Λs i) (Γs i) are stated explicitly (required in Lean because 1 / 0 = 0 would break the formula
     for a width-0 block), the interval-coloring conclusion is guarded by invSum < 1 → (equivalent
     for 1 ≤ ℓ < dMax), the attainment condition is stated as a biconditional (↔, as proved in the
-    paper's proof rather than the statement's "attained when"), and existence of an optimal
+    paper's proof rather than the statement's "attained when") on the rescaled blocks, namely
+    (tᵢ · diam V₀(Λᵢ))² = c / dᵢ² for a common c > 0, where Λᵢ are the input blocks and tᵢ > 0 the
+    scales (the paper's diam² V₀(Λᵢ) ∝ dᵢ⁻², read for the blocks after rescaling), and existence of an optimal
     positive rescaling is asserted explicitly.
     9. In Theorem 4.4 (thm_eisenstein_identity), |α|ⁿ is written as (a ^ 2 - a * b + b ^ 2).natAbs
     ^ (n / 2); the natural-number division n / 2 is exact because an Eisenstein structure
@@ -295,7 +299,7 @@ alignment:
       lean: "UpperBoundsChromaticNumbers.prop_product_rule"
       module: "Challenge"
       status: "proved"
-      note: "Proves the maximum width (∑ dᵢ⁻²)⁻¹/², the exact attainment condition diam² V₀(Λᵢ) ∝ dᵢ⁻², existence of an optimal rescaling, and the resulting interval chromatic bound."
+      note: "Proves that (∑ dᵢ⁻²)⁻¹/² is the maximum width over positive rescalings tᵢ of the blocks; that it is attained exactly when the rescaled cells satisfy (tᵢ · diam V₀(Λᵢ))² = c / dᵢ² for a common c > 0 (the paper's diam² V₀(Λᵢ) ∝ dᵢ⁻², read for the blocks after rescaling; Λᵢ here are the input blocks); that an optimal rescaling exists; and the resulting interval chromatic bound."
     - source: "arXiv:2609.20436v1, Theorem 1.1 / Table 1 (n = 10) and Theorem 4.7 (thm:45619), ℝ¹⁰ case"
       lean: "UpperBoundsChromaticNumbers.thm_dim10_45619"
       module: "Challenge"

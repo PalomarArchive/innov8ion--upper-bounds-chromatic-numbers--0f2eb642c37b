@@ -10,7 +10,9 @@ public section
 # Supporting Proof Development & Non-Vacuity Sanity Checks
 
 This module re-exports supporting lemmas and proves that the hypotheses of the
-general and conditional theorems in `Challenge.lean` are simultaneously satisfiable.
+general and conditional theorems in `Challenge.lean` are simultaneously satisfiable,
+except that the universal hypothesis `hBlichfeldt` of `thm_e8_floor` is only checked
+at `E₈` and `(3 + ω) E₈` (it is Blichfeldt's theorem, which is not proved here).
 -/
 
 namespace UpperBoundsChromaticNumbers

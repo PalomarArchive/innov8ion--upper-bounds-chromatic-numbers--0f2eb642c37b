@@ -125,8 +125,13 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local machine (Apple Silicon macOS)"
       prompting_notes: "6-stage Palomar formalization workflow with Stage 2 feasibility benchmark and independent statement audit"
+    - method: "agent"
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: "Claude Code desktop session with the repository's local verification scripts"
+      prompting_notes: "Corrections to descriptive wording only (README.md, formalization.yaml, .zenodo.json, and the module comment of UpperBoundsChromaticNumbers/Basic.lean); no statement or proof was changed"
   spend_usd: "subscription-based"
-  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs."
+  notes: "Human owner directed scope, Gate 1 decisions, and verification; Antigravity agent authored statements, independent certificate generators, and Lean proofs. Claude Fable 5.2 in Claude Code later corrected descriptive wording in the README and metadata, changing no statement or proof."
 
 fidelity:
   divergences: >-
